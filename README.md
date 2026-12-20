@@ -1,80 +1,51 @@
 # Decision-Centric Predictive Maintenance for Aero-Engines
 
-This repository contains the code used in the study **"Beyond Prediction
-Accuracy: A Decision-Centric and Cost-Aware Framework for Remaining
-Useful Life-Based Predictive Maintenance."**
+This repository contains the implementation used in the study **“Beyond Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Remaining Useful Life-Based Predictive Maintenance.”**
 
-The project examines how RUL prediction models can be evaluated not only
-by prediction error, but also by the maintenance decisions and costs
-they produce. It combines three sequence models (LSTM, GRU and
-CNN-LSTM), a Weighted MSE training objective, Monte Carlo Dropout for
-uncertainty estimation, and cost-based maintenance policies.
+The study evaluates remaining useful life (RUL) prediction in terms of both predictive performance and the maintenance decisions that follow. The framework combines LSTM, GRU and CNN-LSTM models with a Weighted MSE training objective, Monte Carlo Dropout uncertainty estimation, and cost-based maintenance policies.
 
 ## Experimental pipeline
 
-The numbered scripts correspond to the main stages of the experiments:
+The numbered scripts reproduce the main stages of the study:
 
-  -----------------------------------------------------------------------
-  Script                              Purpose
-  ----------------------------------- -----------------------------------
-  `01_target_formulation.py`          RUL target formulation and
-                                      preliminary analysis
+| Script | Description |
+|---|---|
+| `01_target_formulation.py` | RUL target formulation and preliminary analysis |
+| `02_baseline_screening.py` | Baseline experiments using MSE and Huber losses |
+| `03_weighted_mse_search.py` | Weighted MSE parameter search and selection |
+| `04_final_validation.py` | Multi-seed evaluation of selected models |
+| `05_statistical_analysis.py` | Statistical comparison of model results |
+| `06_policy_comparison.py` | Comparison of maintenance decision policies |
+| `07_cost_sensitivity.py` | Sensitivity analysis under alternative cost settings |
+| `08_fd004_generalization.py` | Generalization evaluation on FD004 |
+| `09_uncertainty_calibration.py` | Uncertainty calibration analysis |
+| `10_sequential_evaluation.py` | Sequential maintenance evaluation |
 
-  `02_baseline_screening.py`          Baseline experiments with MSE and
-                                      Huber losses
-
-  `03_weighted_mse_search.py`         Search and selection of Weighted
-                                      MSE configurations
-
-  `04_final_validation.py`            Multi-seed evaluation of the
-                                      selected models
-
-  `05_statistical_analysis.py`        Statistical comparison of model
-                                      results
-
-  `06_policy_comparison.py`           Comparison of maintenance decision
-                                      policies
-
-  `07_cost_sensitivity.py`            Sensitivity analysis under
-                                      alternative cost settings
-
-  `08_fd004_generalization.py`        Evaluation on the FD004 dataset
-
-  `09_uncertainty_calibration.py`     Uncertainty calibration and
-                                      calibration analysis
-
-  `10_sequential_evaluation.py`       Sequential maintenance evaluation
-  -----------------------------------------------------------------------
-
-The shared modules are in `src/`. They provide data loading,
-preprocessing, sensor selection, sequence construction, model
-definitions, training, evaluation, decision rules and cost simulation.
+Shared implementation modules are located in `src/`. They cover data loading, preprocessing, sensor selection, sequence construction, model training, evaluation, decision rules and cost simulation.
 
 ## Data
 
-The experiments use the NASA C-MAPSS turbofan engine degradation
-dataset, primarily FD001, with FD004 used for the multi-condition and
-multi-fault generalization study.
-
-The required FD001 and FD004 C-MAPSS files are included in `data/raw/` in the format expected by `src/data_loader.py`.
+The repository includes the NASA C-MAPSS FD001 and FD004 data files under `data/raw/`. FD001 is the primary benchmark; FD004 is used to examine generalization under multiple operating conditions and fault modes.
 
 ## Requirements
 
-Use Python 3.10 or later. Install the packages with:
+- Python 3.10 or later
+- Packages listed in `requirements.txt`
+- PyTorch installed for the target CPU or CUDA environment
 
-``` bash
+Install the listed dependencies from the repository root:
+
+```bash
 pip install -r requirements.txt
 ```
 
-PyTorch should be installed for the compute environment in use (CPU or
-CUDA).
+Install the appropriate PyTorch build separately if it is not included in the environment.
 
 ## Running the experiments
 
-Run the numbered scripts from the repository root, in order, after
-placing the datasets in the expected location:
+Run the scripts from the repository root in numerical order:
 
-``` bash
+```bash
 python 01_target_formulation.py
 python 02_baseline_screening.py
 python 03_weighted_mse_search.py
@@ -87,25 +58,16 @@ python 09_uncertainty_calibration.py
 python 10_sequential_evaluation.py
 ```
 
-Some later stages use results and model checkpoints produced by earlier
-stages. The scripts save their outputs under `outputs/` by default.
-Check each script's command-line options before running an individual
-analysis or resuming an experiment.
+Later stages use intermediate results and, where applicable, model checkpoints generated by earlier stages. Outputs are written to the configured output directories. Check a script's available options before running an individual stage.
 
 ## Reproducibility
 
-Experiment settings, random seeds, model configurations and cost
-assumptions are defined in the scripts and shared configuration module.
-Results may vary slightly with the software versions and hardware
-environment. For a reproducible run, retain the generated configuration
-snapshots and record the Python, PyTorch and CUDA versions.
+Random seeds, model settings, loss configurations and maintenance cost assumptions are defined in the scripts and shared configuration files. Small numerical differences may occur across software versions and hardware environments. For reproducibility, retain the generated configuration files and record the Python, PyTorch and CUDA versions used.
 
 ## Citation
 
 If you use this code, please cite the associated manuscript:
 
-*Beyond Prediction Accuracy: A Decision-Centric and Cost-Aware Framework
-for Remaining Useful Life-Based Predictive Maintenance.*
+*Beyond Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Remaining Useful Life-Based Predictive Maintenance.*
 
-The full bibliographic information will be added when the publication
-details are available.
+Bibliographic details will be added when available.
