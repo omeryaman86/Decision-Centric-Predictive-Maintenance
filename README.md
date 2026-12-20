@@ -56,9 +56,7 @@ The experiments use the NASA C-MAPSS turbofan engine degradation
 dataset, primarily FD001, with FD004 used for the multi-condition and
 multi-fault generalization study.
 
-The dataset files are not included in this repository. Place the
-required C-MAPSS files in the `data/` directory, following the file
-names and paths expected by `src/data_loader.py`.
+The required FD001 and FD004 C-MAPSS files are included in `data/raw/` in the format expected by `src/data_loader.py`.
 
 ## Requirements
 
