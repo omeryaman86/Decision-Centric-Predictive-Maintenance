@@ -1,6 +1,6 @@
 # Decision-Centric Predictive Maintenance for Aero-Engines
 
-This repository contains the implementation used in the study **“Beyond Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Remaining Useful Life-Based Predictive Maintenance.”**
+This repository contains the implementation used in the study **“Beyond RUL Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Aero-Engine Predictive Maintenance.”**
 
 The study evaluates remaining useful life (RUL) prediction in terms of both predictive performance and the maintenance decisions that follow. The framework combines LSTM, GRU and CNN-LSTM models with a Weighted MSE training objective, Monte Carlo Dropout uncertainty estimation, and cost-based maintenance policies.
 
@@ -26,6 +26,10 @@ Shared implementation modules are located in `src/`. They cover data loading, pr
 ## Data
 
 The repository includes the NASA C-MAPSS FD001 and FD004 data files under `data/raw/`. FD001 is the primary benchmark; FD004 is used to examine generalization under multiple operating conditions and fault modes.
+
+The data are simulated engine degradation trajectories provided by the NASA Ames Prognostics Center of Excellence (PCoE). The original data and recommended citation are available from the [NASA Prognostics Data Set Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) (dataset 6).
+
+Dataset citation: A. Saxena and K. Goebel (2008). *Turbofan Engine Degradation Simulation Data Set*. NASA Ames Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
 
 ## Requirements
 
@@ -74,6 +78,6 @@ Random seeds, model settings, loss configurations and maintenance cost assumptio
 
 If you use this code, please cite the associated manuscript:
 
-*Beyond Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Remaining Useful Life-Based Predictive Maintenance.*
+*Beyond RUL Prediction Accuracy: A Decision-Centric and Cost-Aware Framework for Aero-Engine Predictive Maintenance.*
 
-Bibliographic details will be added when available.
+Omer Yaman. Bibliographic details will be added when available.
